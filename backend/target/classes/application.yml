@@ -1,0 +1,73 @@
+server:
+  port: ${PORT:18666}
+  address: ${BIND_ADDRESS:127.0.0.1}
+
+spring:
+  application:
+    name: court-booking
+  profiles:
+    active: ${DB_PROFILE:h2}
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:schema.sql
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+    serialization:
+      write-dates-as-timestamps: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+app:
+  seed-demo: ${SEED_DEMO:true}
+  jwt:
+    # 生产环境请通过环境变量 APP_JWT_SECRET 覆盖
+    secret: ${APP_JWT_SECRET:${random.uuid}${random.uuid}}
+    expire-hours: 72
+  booking:
+    max-days-ahead: 7               # 最多提前几天预约
+    max-hours: 4                    # 单次最多预约小时数
+    min-credit: 60                  # 信用分低于该值禁止预约
+    free-cancel-hours: 2            # 开场前多少小时以上取消可全额退款
+    late-cancel-refund-percent: 50  # 临时取消的退款比例
+    checkin-early-minutes: 60       # 开场前多少分钟开放签到
+    noshow-after-minutes: 30        # 开场后多少分钟未签到记为爽约
+    qr-period-seconds: 30           # 场地签到二维码刷新周期
+  credit:
+    checkin-reward: 2
+    noshow-penalty: 10
+    late-cancel-penalty: 5
+
+---
+spring:
+  config:
+    activate:
+      on-profile: h2
+  datasource:
+    url: jdbc:h2:file:./data/court;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      enabled: false
+      path: /h2-console
+
+---
+spring:
+  config:
+    activate:
+      on-profile: mysql
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/court_booking?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&createDatabaseIfNotExist=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver

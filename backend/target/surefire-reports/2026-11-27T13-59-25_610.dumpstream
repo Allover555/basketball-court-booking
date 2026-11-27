@@ -1,0 +1,5 @@
+# Created at 2026-11-27T13:59:26.057
+Boot Manifest-JAR contains absolute paths in classpath 'H:\管理系统\基于Web的篮球场地预约管理系统设计与实现\backend\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+

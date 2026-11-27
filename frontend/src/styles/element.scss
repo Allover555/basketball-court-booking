@@ -1,0 +1,155 @@
+// ============================================================================
+// Element Plus 暗色主题覆盖：让组件库融进球馆配色
+// ============================================================================
+
+html.dark {
+  --el-color-primary: #e8590c;
+  --el-color-primary-light-3: #c04b0b;
+  --el-color-primary-light-5: #8a3a0d;
+  --el-color-primary-light-7: #5a2a0e;
+  --el-color-primary-light-8: #45220d;
+  --el-color-primary-light-9: #2e190c;
+  --el-color-primary-dark-2: #ff7a2e;
+
+  --el-color-success: #3ecf8e;
+  --el-color-success-light-9: #12271d;
+  --el-color-warning: #ffb020;
+  --el-color-warning-light-9: #2b2210;
+  --el-color-danger: #ef4444;
+  --el-color-danger-light-9: #2c1414;
+  --el-color-error: #ef4444;
+  --el-color-info: #a89a88;
+
+  --el-bg-color: #1b1611;
+  --el-bg-color-page: #14100c;
+  --el-bg-color-overlay: #201a14;
+  --el-fill-color-blank: #1b1611;
+  --el-fill-color: #241d16;
+  --el-fill-color-light: #241d16;
+  --el-fill-color-lighter: #1f1913;
+  --el-fill-color-extra-light: #1d1712;
+  --el-fill-color-dark: #30271e;
+  --el-fill-color-darker: #3a2f24;
+
+  --el-text-color-primary: #f7f3ec;
+  --el-text-color-regular: #e9e0d3;
+  --el-text-color-secondary: #a89a88;
+  --el-text-color-placeholder: #6b5a47;
+  --el-text-color-disabled: #5a4b3b;
+
+  --el-border-color: #30271e;
+  --el-border-color-light: #30271e;
+  --el-border-color-lighter: #2a221a;
+  --el-border-color-extra-light: #241d16;
+  --el-border-color-dark: #463a2d;
+  --el-border-color-darker: #554636;
+
+  --el-mask-color: rgba(10, 8, 6, 0.75);
+  --el-mask-color-extra-light: rgba(10, 8, 6, 0.4);
+
+  --el-border-radius-base: 8px;
+  --el-border-radius-small: 6px;
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --el-box-shadow-light: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --el-box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+// 主按钮：皮革质感，按下有轻微下沉
+.el-button--primary {
+  --el-button-text-color: #fff;
+  --el-button-hover-bg-color: #ff7a2e;
+  --el-button-hover-border-color: #ff7a2e;
+  --el-button-active-bg-color: #c04b0b;
+  --el-button-active-border-color: #c04b0b;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.el-button {
+  transition: transform 0.15s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s;
+  &:active:not(.is-disabled) {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+.el-button--large {
+  --el-button-size: 46px;
+  padding: 12px 26px;
+  font-size: 15px;
+}
+
+.el-dialog {
+  max-width: calc(100vw - 24px);
+  --el-dialog-bg-color: #1b1611;
+  border: 1px solid #30271e;
+  border-radius: 16px;
+  .el-dialog__title {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: #f7f3ec;
+  }
+}
+
+.el-drawer {
+  --el-drawer-bg-color: #1b1611;
+  .el-drawer__title {
+    font-family: var(--font-title);
+    font-size: 20px;
+    color: #f7f3ec;
+  }
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: #1f1913;
+  --el-table-row-hover-bg-color: #241d16;
+  --el-table-border-color: #2a221a;
+  --el-table-header-text-color: #a89a88;
+  --el-table-text-color: #e9e0d3;
+  th.el-table__cell {
+    font-weight: 600;
+    font-size: 13px;
+  }
+}
+
+.el-tag {
+  --el-tag-border-radius: 6px;
+  font-weight: 500;
+}
+
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  background-color: #1f1913 !important;
+}
+
+.el-message {
+  --el-message-bg-color: #201a14;
+  --el-message-border-color: #30271e;
+  border-radius: 10px;
+}
+
+.el-message-box {
+  --el-messagebox-title-color: #f7f3ec;
+  background: #1b1611;
+  border: 1px solid #30271e;
+  border-radius: 14px;
+}
+
+.el-popper.is-dark {
+  background: #f7f3ec !important;
+  color: #14100c !important;
+  border: none !important;
+}
+
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: #1f1913;
+}
+
+.el-segmented {
+  --el-segmented-bg-color: #1f1913;
+  --el-segmented-item-selected-bg-color: #e8590c;
+  --el-segmented-item-selected-color: #fff;
+}

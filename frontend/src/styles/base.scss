@@ -1,0 +1,283 @@
+@use './tokens.scss' as *;
+
+// ============================================================================
+// 全局基础样式
+// ============================================================================
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--wood-850);
+  color: var(--chalk-100);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100vh;
+  // 极淡的木地板条纹，营造球馆地面质感
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 120px),
+    radial-gradient(1200px 600px at 80% -10%, rgba(232, 89, 12, 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  color: var(--chalk-50);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+::selection {
+  background: var(--leather);
+  color: #fff;
+}
+
+// 键盘焦点始终可见
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+// 滚动条
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wood-600);
+  border-radius: 10px;
+  border: 2px solid var(--wood-850);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--wood-500);
+}
+
+// 尊重系统“减少动态效果”设置
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// ---- 通用工具类
+.num {
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 0 24px;
+  @include sm {
+    padding: 0 16px;
+  }
+}
+
+.page {
+  padding: 40px 0 80px;
+  @include sm {
+    padding: 24px 0 56px;
+  }
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+
+  h1 {
+    font-size: var(--fs-2xl);
+  }
+  .sub {
+    color: var(--chalk-300);
+    margin-top: 6px;
+    font-size: var(--fs-base);
+  }
+}
+
+.panel {
+  background: var(--wood-800);
+  border: var(--line);
+  border-radius: var(--r-lg);
+}
+
+.muted {
+  color: var(--chalk-300);
+}
+
+.faint {
+  color: var(--wood-400);
+}
+
+.text-leather {
+  color: var(--leather-hi);
+}
+
+.text-amber {
+  color: var(--amber);
+}
+
+.text-clock {
+  color: var(--clock);
+}
+
+.text-foul {
+  color: var(--foul);
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.gap-8 {
+  gap: 8px;
+}
+
+.gap-12 {
+  gap: 12px;
+}
+
+.grow {
+  flex: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// 状态小圆点
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+// NProgress 顶部进度条改成皮革橙
+#nprogress .bar {
+  background: var(--leather) !important;
+  height: 3px !important;
+}
+#nprogress .peg {
+  box-shadow: 0 0 10px var(--leather), 0 0 5px var(--leather) !important;
+}
+#nprogress .spinner {
+  display: none !important;
+}
+
+.container.page { padding-inline: 24px; }
+@media(max-width:640px){.container.page{padding-inline:16px}}
+
+// ============================================================ 艺术字
+// 体育海报式字型处理。粗字重（Douyin Sans / Big Shoulders 800）下效果最佳。
+
+// 空心描边：只剩笔画轮廓的 hollow 字
+.art-stroke {
+  color: transparent;
+  -webkit-text-stroke: 0.028em var(--chalk-50);
+}
+
+// 皮革渐变：高光从上压到暗部，像球皮的反光
+.art-grad {
+  background: linear-gradient(178deg, #ffd9b8 4%, var(--leather-hi) 34%, var(--leather) 60%, var(--leather-lo) 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+// 海报套色阴影：双层错位，像丝网印没对准版
+.art-block {
+  color: var(--chalk-50);
+  text-shadow: 0.04em 0.04em 0 var(--leather), 0.09em 0.09em 0 rgba(0, 0, 0, 0.45);
+}
+
+// 页头幽灵词：h1 背后超大空心英文。用法 <h1 data-art="BOOK">预约日历</h1>
+.page-head h1[data-art] {
+  position: relative;
+  z-index: 0;
+
+  &::before {
+    content: attr(data-art);
+    position: absolute;
+    left: -0.06em;
+    bottom: -0.1em;
+    z-index: -1;
+    font-family: var(--font-num);
+    font-weight: 800;
+    font-size: 2.5em;
+    line-height: 0.9;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(168, 154, 136, 0.16);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  @media (max-width: 640px) {
+    &::before {
+      display: none;
+    }
+  }
+}

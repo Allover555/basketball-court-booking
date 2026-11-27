@@ -1,0 +1,69 @@
+// ============================================================================
+// HOOPS 设计令牌
+// 灵感：熄灯后的室内木地板球馆。深色硬木做底，篮球皮革橙做强调，
+// 场地线白勾勒结构，记分牌琥珀用于签到/计时类信息。
+// ============================================================================
+
+:root {
+  // ---- 色彩
+  --wood-900: #0f0c09;   // 最深：页面底
+  --wood-850: #14100c;   // 主背景
+  --wood-800: #1b1611;   // 卡片 / 面板
+  --wood-700: #241d16;   // 悬停 / 输入框
+  --wood-600: #30271e;   // 边框
+  --wood-500: #463a2d;   // 强边框 / 分隔
+  --wood-400: #6b5a47;   // 弱文字
+  --chalk-300: #a89a88;  // 次要文字
+  --chalk-100: #e9e0d3;  // 正文
+  --chalk-50: #f7f3ec;   // 标题 / 场地线
+
+  --leather: #e8590c;    // 篮球皮革橙
+  --leather-hi: #ff7a2e;
+  --leather-lo: #9c3a06;
+  --leather-glow: rgba(232, 89, 12, 0.35);
+  --amber: #ffb020;      // 记分牌琥珀
+  --clock: #3ecf8e;      // 计时器绿（成功 / 可约）
+  --foul: #ef4444;       // 犯规红（危险 / 爽约）
+  --sky: #5b9dff;        // 信息
+
+  // ---- 字体
+  --font-num: 'Big Shoulders Display Variable', 'Douyin Sans', 'PingFang SC', sans-serif;
+  --font-title: 'Douyin Sans', 'Big Shoulders Display Variable', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+
+  // ---- 字号（1.25 比例，Bringhurst 推荐的经典音阶附近）
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 17px;
+  --fs-lg: 21px;
+  --fs-xl: 26px;
+  --fs-2xl: 34px;
+  --fs-3xl: 48px;
+  --fs-4xl: clamp(56px, 9vw, 128px);
+
+  // ---- 间距与圆角：大容器方正（场地线），交互元素略圆（皮革）
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-pill: 999px;
+
+  --line: 1px solid var(--wood-600);
+  --line-strong: 1px solid var(--wood-500);
+  --court-line: 2px solid rgba(247, 243, 236, 0.85);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --header-h: 64px;
+  --content-w: 1200px;
+}
+
+// 断点
+$bp-sm: 640px;
+$bp-md: 900px;
+$bp-lg: 1200px;
+
+@mixin sm { @media (max-width: $bp-sm) { @content; } }
+@mixin md { @media (max-width: $bp-md) { @content; } }
+@mixin lg { @media (max-width: $bp-lg) { @content; } }
